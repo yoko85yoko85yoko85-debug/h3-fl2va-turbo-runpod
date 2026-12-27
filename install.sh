@@ -327,7 +327,7 @@ def add_nsfw_chain(ui,api):
            'properties':{'Node name for S&R':'LoraLoaderModelOnly'},'widgets_values':[name,strength]}
         ui['nodes'].append(n);byid[i]=n
     def link(source,target):
-        lid=len(ui['links'])+1;slot=len(byid[target]['inputs'])
+        lid=max((entry[0] for entry in ui['links']),default=0)+1;slot=len(byid[target]['inputs'])
         byid[target]['inputs'].append({'name':'model','type':'MODEL','link':lid})
         byid[source]['outputs'][0]['links'].append(lid)
         ui['links'].append([lid,source,0,target,slot,'MODEL'])
@@ -342,7 +342,7 @@ def add_nsfw_chain(ui,api):
     api['24']={'class_type':'LoraLoaderModelOnly','inputs':{'model':[23,0],'lora_name':SPREAD,'strength_model':0.6}}
     api['8']['inputs']['model']=[24,0]
     if 'model' in api['11']['inputs']:api['11']['inputs']['model']=[24,0]
-    ui['last_node_id']=24;ui['last_link_id']=len(ui['links'])
+    ui['last_node_id']=24;ui['last_link_id']=max(entry[0] for entry in ui['links'])
     return ui,api
 
 
